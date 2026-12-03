@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رؤيتنا شاطئٌ أنظف · مدرسة ڤيجن الدولية</title>
+<meta name="description" content="خطة المشرفين لمبادرة تنظيف شاطئ كورنيش حي الأندلس، السبت 12 ديسمبر 2026.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face { font-family: Alexandria; src: url(Alexandria.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
+:root {
+  --navy: #1E2B7A; --red: #E5232B; --ink: #141a3a; --muted: #5b6283; --line: #e4e7f1;
+  --blue: #2F6FDE; --green: #2fbf71; --cyan: #4BB8DE; --gold: #F2B92B; --orange: #E56B2A; --purple: #8478B0;
+  --g: max(20px, env(safe-area-inset-left, 0px));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { overflow-x: clip; }
+body { font: 400 16px/1.8 Alexandria, "Geeza Pro", Tahoma, sans-serif; color: var(--ink);
+  background: #fff radial-gradient(circle, rgba(30,43,122,.13) 1.1px, transparent 1.4px) 0 0 / 13px 13px; }
+bdi { unicode-bidi: isolate; direction: ltr; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: var(--g); }
+
+/* sticky bar: badge + section chips that scroll sideways on a phone */
+.bar { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid rgba(30,43,122,.08); padding-top: env(safe-area-inset-top, 0px); }
+.bar .wrap { display: flex; align-items: center; gap: 12px; height: 56px; }
+.bar img { width: 30px; height: 30px; flex: none; }
+.bar nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin-inline-end: calc(-1 * var(--g)); padding-inline-end: var(--g); }
+.bar nav::-webkit-scrollbar { display: none; }
+.bar nav a { flex: none; scroll-snap-align: start; text-decoration: none; font: 600 13.5px/1 Alexandria; color: var(--muted); padding: 10px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+.bar nav a.on { background: var(--navy); color: #fff; }
+
+/* hero: the flyer front, rebuilt for a screen. Sizes follow the flyer's mm grid in container units */
+.hero { padding-block: 26px 8px; overflow-x: clip; overflow-y: visible; }
+.comp img { height: auto; display: block; }
+.hero-grid { display: grid; gap: 28px; }
+.comp { position: relative; container-type: inline-size; max-width: 560px; }
+.comp .check { position: absolute; z-index: 0; left: -7.8cqw; top: 10.2cqw; width: 34.4cqw; transform: rotate(-10deg); filter: drop-shadow(0 1cqw 1.6cqw rgba(20,29,82,.18)); }
+.comp .bottle { position: absolute; z-index: 0; left: -14cqw; top: -1.6cqw; width: 75cqw; transform: rotate(-8deg); }
+.comp .splash { position: absolute; z-index: 1; left: 24.2cqw; top: 5.5cqw; width: 34.4cqw; height: 34.4cqw; pointer-events: none; }
+.splash i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.97) 0%, rgba(255,255,255,.86) 38%, rgba(255,255,255,.45) 66%, transparent 100%); }
+.splash b { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 35%, rgba(255,255,255,.75) 60%, rgba(255,255,255,0) 100%); box-shadow: 0 .25cqw .6cqw rgba(30,43,122,.18); }
+.comp .in { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; }
+.comp .logo { width: 51.6cqw; }
+.lockup { display: inline-flex; flex-direction: column; align-items: flex-start; margin-top: 3.9cqw; }
+.lockup .l1 { font: 900 23.7cqw/1.16 Alexandria; color: var(--navy); letter-spacing: -.03em; white-space: nowrap; }
+.lockup .l2 { display: inline-block; font: 900 8.3cqw/1.1 Alexandria; color: var(--red); white-space: nowrap; margin-top: 3.4cqw; letter-spacing: -.01em; }
+.when { margin-top: 22px; font: 700 14px/1.5 Alexandria; color: var(--red); }
+.when::before { content: ""; display: inline-block; vertical-align: middle; margin-inline-end: 10px; width: 22px; height: 3px; border-radius: 2px; background: var(--red); }
+.lede { font-size: 16px; color: var(--muted); margin-top: 8px; max-width: 34em; text-wrap: pretty; }
+.lede-hl { font: 800 20px/1.5 Alexandria; color: var(--navy); margin-top: 6px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fact { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; min-width: 0; }
+.fact small { display: block; font: 600 12px/1.4 Alexandria; color: var(--muted); }
+.fact b { display: block; font: 800 16px/1.45 Alexandria; color: var(--navy); margin-top: 4px; }
+.fact span { display: block; font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 2px; }
+
+/* sections */
+section { padding: 44px 0 8px; scroll-margin-top: 64px; }
+h2 { font: 900 28px/1.35 Alexandria; color: var(--navy); letter-spacing: -.01em; }
+h3 { font: 800 18px/1.45 Alexandria; color: var(--navy); margin-bottom: 8px; }
+.sub { color: var(--muted); margin: 6px 0 20px; max-width: 46em; }
+.sub b { color: var(--navy); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; min-width: 0; }
+.grid2 { display: grid; gap: 12px; }
+
+/* 3D site model */
+.model { position: relative; height: clamp(400px, 66vh, 640px); border-radius: 22px; overflow: hidden; background: #0f3a52; box-shadow: 0 24px 50px rgba(20,26,58,.18); }
+#site3d { position: absolute; inset: 0; direction: ltr; }
+#site3d canvas { display: block; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.seg button { font: 600 13.5px/1 Alexandria; border: 1px solid var(--line); border-radius: 999px; padding: 11px 15px; background: #fff; color: var(--navy); cursor: pointer; transition: transform .1s ease-out, background .2s; }
+.seg button:active { transform: scale(.96); }
+.seg button.off { background: transparent; color: var(--muted); border-style: dashed; }
+.seg .v { background: var(--navy); color: #fff; border-color: var(--navy); }
+.hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.lbl { font: 700 11.5px/1.35 Alexandria; background: #fff; color: var(--navy); padding: 6px 10px; border-radius: 10px; box-shadow: 0 6px 16px rgba(0,0,0,.25); text-align: center; white-space: nowrap; border-top: 4px solid var(--navy); direction: rtl; }
+.lbl b { display: block; font: 800 13px/1.35 Alexandria; }
+.lbl span { display: block; font-size: 10px; color: var(--muted); font-weight: 500; }
+.lbl.red { border-color: var(--red); } .lbl.green { border-color: var(--green); } .lbl.gold { border-color: #F5C518; } .lbl.cyan { border-color: var(--cyan); }
+.lbl.zone { opacity: .85; } .lbl.zone.zA { border-color: var(--cyan); } .lbl.zone.zB { border-color: #62B44F; } .lbl.zone.zC { border-color: var(--orange); }
+.lbl.small { transform: scale(.85); }
+.lbl.north { background: var(--navy); color: #fff; border: 0; font-size: 13px; }
+.legend { display: grid; gap: 10px; margin-top: 16px; }
+.legend div { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.65; }
+.dot { flex: none; width: 14px; height: 14px; border-radius: 50%; margin-top: 5px; }
+
+/* timeline */
+.steps { list-style: none; display: grid; gap: 10px; }
+.steps li { display: grid; grid-template-columns: 1fr; gap: 4px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.steps .t { font: 800 15px/1.4 Alexandria; color: var(--red); padding-top: 2px; }
+.steps h3 { margin: 0 0 2px; font-size: 17px; }
+.steps p { color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+/* supervision roles */
+.roles { display: grid; gap: 10px; }
+.role { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; border-inline-start: 5px solid var(--c); }
+.role b { font: 800 17px/1.4 Alexandria; color: var(--navy); }
+.role em { font-style: normal; font: 800 14px/1.4 Alexandria; color: var(--navy); background: #eef0f8; border-radius: 999px; padding: 4px 11px; align-self: start; white-space: nowrap; }
+.role p { grid-column: 1 / -1; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+
+/* students */
+.warm { display: flex; gap: 14px; align-items: flex-start; background: #FFF1F1; border: 2px solid var(--red); border-radius: 20px; padding: 18px; margin: 18px 0 16px; }
+.warm svg { flex: none; width: 40px; height: 40px; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.warm b { display: block; font: 900 22px/1.4 Alexandria; color: var(--red); }
+.warm p { margin-top: 6px; font-size: 16.5px; line-height: 1.85; }
+.reqs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.req { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.req i { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; }
+.req svg { width: 23px; height: 23px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.req b { display: block; font: 800 16px/1.45 Alexandria; color: var(--navy); }
+.req span { display: block; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.rules { background: var(--navy); color: #fff; border-radius: 20px; padding: 22px; margin-top: 12px; }
+.rules h3 { color: #fff; font-size: 20px; margin-bottom: 10px; }
+.rules ol { padding-inline-start: 22px; }
+.rules li { padding: 6px 4px; line-height: 1.8; }
+.rules li::marker { color: #FFD24A; font-weight: 800; }
+
+/* checklist */
+.check label { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px dashed var(--line); cursor: pointer; font-size: 15.5px; line-height: 1.6; }
+.check label:last-child { border-bottom: 0; }
+.check input { accent-color: var(--navy); width: 20px; height: 20px; margin-top: 2px; flex: none; }
+.check label:has(input:checked) span { color: var(--muted); text-decoration: line-through; }
+
+/* safety */
+.nurse { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px; margin: 18px 0 22px; font-size: 16.5px; line-height: 1.85; }
+.nurse b { color: var(--navy); }
+.nums { display: grid; gap: 10px; margin-top: 4px; }
+.nums a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; transition: transform .1s ease-out; }
+.nums a:active { transform: scale(.98); }
+.nums bdi { font: 900 32px/1 Alexandria; color: var(--red); font-variant-numeric: tabular-nums; min-width: 2.6em; }
+.nums b { display: block; font: 800 15.5px/1.45 Alexandria; color: var(--navy); }
+.nums span { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.nums .call { width: 42px; height: 42px; border-radius: 50%; background: var(--red); display: grid; place-items: center; }
+.nums .call svg { width: 20px; height: 20px; fill: #fff; }
+.note { color: var(--muted); font-size: 14.5px; margin-top: 12px; line-height: 1.75; }
+.aid { margin-top: 22px; }
+.aid ol { padding-inline-start: 20px; } .aid li { margin: 6px 0; line-height: 1.8; }
+.aid .warn { margin-top: 12px; font-size: 15px; line-height: 1.8; }
+.aid .warn b { color: var(--red); }
+
+footer { margin-top: 56px; padding: 30px 0 calc(40px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: rgba(255,255,255,.85); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+footer img { height: 44px; }
+footer p { font-size: 14px; color: var(--muted); direction: ltr; }
+footer a { text-decoration: none; color: var(--navy); font-weight: 600; }
+
+@media (min-width: 720px) {
+  h2 { font-size: 36px; }
+  section { padding-top: 64px; }
+  .grid2 { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .legend { grid-template-columns: 1fr 1fr; }
+  .reqs { grid-template-columns: repeat(4, 1fr); }
+  .nums { grid-template-columns: repeat(3, 1fr); }
+  .nums a { grid-template-columns: 1fr auto; } .nums a > div { grid-column: 1 / -1; grid-row: 2; }
+  .roles { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .warm { padding: 22px 24px; }
+}
+@media (min-width: 960px) {
+  .hero { padding-block-start: 48px; }
+  .hero-grid { grid-template-columns: minmax(0, 540px) minmax(0, 1fr); gap: 110px; align-items: end; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .legend { grid-template-columns: repeat(4, 1fr); }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .roles { grid-template-columns: repeat(3, 1fr); }
+  .bar nav { margin-inline-start: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <img src="icon.png" alt="مدرسة ڤيجن الدولية">
+  <nav aria-label="أقسام الصفحة"><a href="#site">الموقع</a><a href="#run">البرنامج</a><a href="#team">الإشراف</a><a href="#bring">الطلبة</a><a href="#kit">التجهيزات</a><a href="#safety">السلامة</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero"><div class="hero-grid">
+  <div class="comp">
+    <img class="check" src="check.webp" alt="" width="640" height="640">
+    <img class="bottle" src="bottle.webp" alt="" width="1100" height="1100">
+    <div class="splash" aria-hidden="true"><i></i><b style="left:18%;top:22%;width:7.7%;height:7.7%"></b><b style="left:30%;top:40%;width:5%;height:5%"></b><b style="left:12%;top:52%;width:4.1%;height:4.1%"></b><b style="left:40%;top:16%;width:3.2%;height:3.2%"></b><b style="left:26%;top:64%;width:5.9%;height:5.9%"></b><b style="left:8%;top:34%;width:2.7%;height:2.7%"></b><b style="left:46%;top:54%;width:3.6%;height:3.6%"></b></div>
+    <div class="in">
+      <img class="logo" src="logo.png" alt="مدرسة ڤيجن الدولية">
+      <div class="lockup"><h1 class="l1">رؤيتنا</h1><p class="l2">شاطئٌ أنظف</p></div>
+      <p class="when">السبت <bdi>12</bdi> ديسمبر <bdi>2026</bdi> · رهناً بالموافقات</p>
+      <p class="lede">مبادرة تطوعية لتنظيف شاطئ الكورنيش بحي الأندلس من البلاستيك والنفايات، وتعزيز الوعي البيئي لدى الطلبة ومرتادي المكان. هذه الصفحة خطة المشرفين.</p>
+      <p class="lede-hl">نظافة شواطئنا مسؤولية مشتركة.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact"><small>الموعد</small><b>السبت 12 ديسمبر</b><span>التجمع <bdi>8:00</bdi> · الانطلاق <bdi>8:30</bdi></span></div>
+    <div class="fact"><small>المكان</small><b>كورنيش حي الأندلس</b><span>خلف مجسم <bdi>I Love Tripoli</bdi></span></div>
+    <div class="fact"><small>الطلبة</small><b>100 طالب وطالبة</b><span>زناتة 50 · السراج 35 · ولي العهد 15</span></div>
+    <div class="fact"><small>المساهمة</small><b>60 ديناراً</b><span>للغداء فقط · آخر موعد 3 ديسمبر</span></div>
+  </div>
+</div></div>
+
+<section id="site"><div class="wrap">
+  <h2>الموقع وخطة التأمين</h2>
+  <p class="sub">مدخل واحد من جهة الطريق. توزيع المناطق ونقاط الإشراف <b>مقترح</b>.</p>
+  <div class="model"><div id="site3d"></div></div>
+  <div class="seg">
+    <button class="v" data-view="persp">منظور</button><button class="v" data-view="top">من فوق</button>
+    <button data-layer="zones">المناطق</button><button data-layer="team">المشرفون</button><button data-layer="labels">الأسماء</button>
+  </div>
+  <p class="hint">اسحب بإصبع للتدوير، وبإصبعين للتكبير. الخريطة مرسومة من الصورة الجوية، والأشخاص والأعلام أكبر من حجمها الحقيقي.</p>
+  <div class="legend">
+    <div><span class="dot" style="background:var(--red)"></span><span><b>المدخل:</b> تسجيل الدخول والخروج</span></div>
+    <div><span class="dot" style="background:var(--green)"></span><span><b>مشرفو الشاطئ الشرقي:</b> منع مغادرة الموقع</span></div>
+    <div><span class="dot" style="background:var(--cyan)"></span><span><b>مراقبة الشاطئ:</b> لا اقتراب من البحر</span></div>
+    <div><span class="dot" style="background:#F5C518"></span><span><b>نقطة التجمع:</b> أدوات وإسعاف وماء</span></div>
+  </div>
+</div></section>
+
+<section id="run"><div class="wrap">
+  <h2>برنامج اليوم</h2>
+  <p class="sub">باقي الأوقات تُحدد بعد الاتفاق مع المطعم.</p>
+  <ol class="steps">
+    <li><span class="t"><bdi>8:00</bdi></span><div><h3>التجمع</h3><p>حصر الطلبة والتأكد من الموافقات الخطية والزي المدرسي.</p></div></li>
+    <li><span class="t"><bdi>8:30</bdi></span><div><h3>الانطلاق</h3><p>الذهاب والعودة بنقل المدرسة فقط. السيارات الخاصة ممنوعة.</p></div></li>
+    <li><span class="t">عند الوصول</span><div><h3>التسليم والتعليمات</h3><p>توزيع السترات والقفازات والكمامات والأكياس، وشرح قواعد السلامة.</p></div></li>
+    <li><span class="t">بعدها</span><div><h3>التنظيف في مجموعات</h3><p>كل مجموعة من 5 إلى 10 طلاب، ولها مشرف طوال النشاط.</p></div></li>
+    <li><span class="t">الختام</span><div><h3>جمع الأكياس والصورة</h3><p>حصر الطلبة، وصورة جماعية مع علمي المدرسة.</p></div></li>
+    <li><span class="t">الغداء</span><div><h3>في مطعم قريب</h3><p>كل مجموعة تقعد مع مشرفها، ثم العودة بنقل المدرسة.</p></div></li>
+  </ol>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <h2>الإشراف</h2>
+  <p class="sub">مشرف لكل مجموعة، أي من 10 إلى 20 مجموعة، مع إشراك الأخصائيين الاجتماعيين. النقاط الثابتة أدناه اقتراح: 9 أشخاص، بينهم ممرضة المدرسة. مع 10 مجموعات يصير المجموع <b>19</b>، والسترات المطلوبة 120 تكفي 100 طالب و20 مشرفاً.</p>
+  <div class="roles">
+    <div class="role" style="--c:var(--navy)"><b>مشرف المجموعة</b><em>10 على الأقل</em><p>مع مجموعته · يبقى معها في العمل والتنقل والغداء</p></div>
+    <div class="role" style="--c:var(--gold)"><b>قائد الفعالية</b><em>1</em><p>نقطة التجمع · القائمة الرئيسية والماء</p></div>
+    <div class="role" style="--c:var(--red)"><b>ممرضة المدرسة</b><em>1</em><p>نقطة التجمع · الإسعافات الأولية وحقيبة الإسعاف، طوال النشاط</p></div>
+    <div class="role" style="--c:var(--red)"><b>المدخل</b><em>2</em><p>جهة الطريق · تسجيل الدخول والخروج</p></div>
+    <div class="role" style="--c:var(--green)"><b>الجانب الشرقي</b><em>2</em><p>الشاطئ الشرقي · منع مغادرة الموقع</p></div>
+    <div class="role" style="--c:var(--cyan)"><b>الشاطئ</b><em>3</em><p>حافة البحر · منع الاقتراب من الماء</p></div>
+  </div>
+</div></section>
+
+<section id="bring"><div class="wrap">
+  <h2>الطلبة</h2>
+  <div class="warm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg>
+    <div><b>مهم جداً: ملابس شتوية ثقيلة</b><p>الجو على البحر في ديسمبر بارد والريح قوية. يلبس كل طالب جاكيت شتوي ثقيل فوق الزي المدرسي، ويُفضّل قبعة صوفية ووشاح. يتأكد المشرفون من ملابس كل طالب عند التجمع الساعة <bdi>8:00</bdi>.</p></div></div>
+  <div class="reqs">
+    <div class="req"><i style="background:var(--blue)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 14l2 2 4-4"/></svg></i><div><b>موافقة خطية موقّعة</b><span>لا مشاركة بدونها</span></div></div>
+    <div class="req"><i style="background:#62B44F"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i><div><b>60 ديناراً</b><span>لوجبة الغداء</span></div></div>
+    <div class="req"><i style="background:var(--orange)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg></i><div><b>الزي المدرسي</b><span>وفوقه جاكيت شتوي ثقيل</span></div></div>
+    <div class="req"><i style="background:var(--purple)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v-9h5l3 5 7 1c2 .5 3 1.5 3 3z"/><path d="M3 20h18"/></svg></i><div><b>حذاء مغلق</b><span>مناسب للرمل</span></div></div>
+  </div>
+  <div class="rules"><h3>تعليمات السلامة</h3><ol>
+    <li>جمع المخلفات الآمنة فقط.</li>
+    <li>عدم لمس الزجاج المكسور أو الأدوات الحادة أو المخلفات الطبية أو المواد المجهولة، وإبلاغ المشرف.</li>
+    <li>عدم الاقتراب من البحر أو المناطق غير الآمنة.</li>
+    <li>عدم مغادرة المجموعة أو الموقع دون إذن المشرف.</li></ol></div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+  <h2>قائمة التجهيزات</h2>
+  <p class="sub">العلامات تُحفظ في هاتفك فقط ولا يراها غيرك.</p>
+  <div class="grid2 check" id="kitlist">
+    <div class="card"><h3>الأدوات</h3>
+      <label><input type="checkbox"><span>سترات بشعار المدرسة على الظهر</span></label>
+      <label><input type="checkbox"><span>قفازات وكمامات</span></label>
+      <label><input type="checkbox"><span>أكياس قمامة</span></label>
+      <label><input type="checkbox"><span>حاويات ودلاء لجمع المخلفات</span></label>
+      <label><input type="checkbox"><span>أعلام المدرسة</span></label>
+      <label><input type="checkbox"><span>مطويات لمرتادي الموقع</span></label>
+      <label><input type="checkbox"><span>حقيبة إسعافات أولية كاملة</span></label></div>
+    <div class="card"><h3>قبل الخميس 3 ديسمبر</h3>
+      <label><input type="checkbox"><span>حصر الطلبة بكل فرع</span></label>
+      <label><input type="checkbox"><span>استلام الموافقات الخطية</span></label>
+      <label><input type="checkbox"><span>تحصيل مبالغ الغداء</span></label>
+      <label><input type="checkbox"><span>تحديد المشرفين والأخصائيين</span></label>
+      <label><input type="checkbox"><span>تفاصيل المطعم والوجبات</span></label>
+      <label><input type="checkbox"><span>حصر التجهيزات والتكاليف</span></label>
+      <label><input type="checkbox"><span>رفع التقارير المكتوبة للإدارة العامة</span></label></div>
+  </div>
+</div></section>
+
+<section id="safety"><div class="wrap">
+  <h2>السلامة والإسعافات الأولية</h2>
+  <div class="nurse"><b>ممرضة المدرسة تحضر طوال النشاط.</b> تكون في نقطة التجمع ومعها حقيبة إسعافات أولية كاملة، ويعرف كل مشرف مكانها ورقمها.</div>
+  <h3>أرقام الطوارئ</h3>
+  <div class="nums">
+    <a href="tel:191"><bdi>191</bdi><div><b>جهاز الإسعاف والطوارئ</b><span>سيارة إسعاف</span></div><i class="call" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></a>
+    <a href="tel:1412"><bdi>1412</bdi><div><b>مركز طب الطوارئ والدعم</b><span>وزارة الصحة</span></div><i class="call" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></a>
+    <a href="tel:1415"><bdi>1415</bdi><div><b>مركز اتصال العاصمة</b><span>بلاغات الطوارئ في طرابلس</span></div><i class="call" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></i></a>
+  </div>
+  <p class="note">اضغط على الرقم للاتصال. جرّبوا الأرقام قبل يوم المبادرة واحفظوها في هواتف كل المشرفين، مع رقم ممرضة المدرسة وقائد الفعالية وعنوان أقرب مستشفى.</p>
+  <div class="grid2 aid">
+    <div class="card"><h3>جرح أو خدش</h3><ol>
+      <li>البس قفازات، واضغط على الجرح بشاش نظيف حتى يتوقف النزيف.</li>
+      <li>اغسله بماء نظيف من القنينة، لا بمياه البحر.</li>
+      <li>غطِّه بضمادة معقمة، وأبلغ الممرضة.</li></ol>
+      <p class="warn"><b>اتصل بالإسعاف إذا:</b> لم يتوقف النزيف بعد 10 دقائق من الضغط، أو كان الجرح عميقاً، أو فيه زجاج أو جسم عالق. لا تسحب الجسم العالق.</p>
+      <p class="warn">جرح من معدن صدئ أو مخلفات طبية: أبلغ الممرضة وولي الأمر، فقد يحتاج الطالب جرعة تطعيم الكزاز.</p></div>
+    <div class="card"><h3>سقوط أو التواء</h3><ol>
+      <li>إذا اشتكى من ألم في الرقبة أو الظهر أو فقد وعيه: لا تحرّكه، واتصل بالإسعاف فوراً.</li>
+      <li>الالتواء: راحة، وثلج ملفوف بقماش من 15 إلى 20 دقيقة، ورفع الطرف المصاب.</li>
+      <li>ضربة على الرأس: راقبه، واتصل بالإسعاف إذا تقيأ أو دخ أو تغيّر وعيه.</li></ol>
+      <p class="warn"><b>برد شديد أو ارتعاش:</b> انقله إلى مكان محمي من الريح، وأضف طبقة ملابس، وقدّم له مشروباً دافئاً.</p></div>
+  </div>
+  <p class="note">إرشادات عامة للمشرفين. الممرضة هي المرجع في أي إصابة.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><img src="logo.png" alt="مدرسة ڤيجن الدولية"><p><a href="https://vis.ly">vis.ly</a> · <a href="mailto:info@vis.ly">info@vis.ly</a></p></div></footer>
+
+<script src="data.js"></script>
+<script src="map.js"></script>
+<script src="textures.js"></script>
+<script src="site.bundle.js"></script>
+<script>
+  // title lockup: second line fitted to the exact width of رؤيتنا, as on the flyer
+  const fit = () => {
+    const l1 = document.querySelector('.lockup .l1'), l2 = document.querySelector('.lockup .l2');
+    l2.style.fontSize = ''; const w = l1.getBoundingClientRect().width;
+    let fs = parseFloat(getComputedStyle(l2).fontSize);
+    for (let i = 0; i < 30; i++) { const r = w / l2.getBoundingClientRect().width; if (Math.abs(r - 1) < .004) break; fs *= r; l2.style.fontSize = fs + 'px'; }
+  };
+  document.fonts.ready.then(fit); addEventListener('resize', fit);
+
+  // checklist remembered on this device only
+  const boxes = [...document.querySelectorAll('#kitlist input')];
+  let saved = []; try { saved = JSON.parse(localStorage.getItem('vis-kit-site') || '[]'); } catch (e) {}
+  boxes.forEach((b, i) => { b.checked = !!saved[i]; b.addEventListener('change', () => { try { localStorage.setItem('vis-kit-site', JSON.stringify(boxes.map(x => x.checked))); } catch (e) {} }); });
+
+  // highlight the chip for the section on screen, and keep it in view in the scroller
+  const links = [...document.querySelectorAll('.bar nav a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
+    const on = links.find((a) => a.classList.contains('on'));
+    if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section').forEach((s) => io.observe(s));
+</script>
+</body>
+</html>
